@@ -1,0 +1,51 @@
+product_id,product_name,product_description,product_drawing,product_revision,product_status,product_unit_of_measure,product_type,product_leadtime,product_qty_on_hand,product_standard_cost,product_min,product_eoq
+MFG-1001,Drive Shaft Assembly,CNC machined 4140 alloy steel main drive shaft,DWG-1001-A,B,ACT,EA,MFG,14,125,84.5,10,100
+MFG-1002,Mounting Bracket Left,Laser cut and formed 11-gauge cold rolled steel bracket,DWG-1002-L,C,ACT,EA,MFG,7,450,12.75,11,120
+MFG-1003,Mounting Bracket Right,Laser cut and formed 11-gauge cold rolled steel bracket,DWG-1003-R,C,ACT,EA,MFG,7,430,12.75,9,109
+MFG-1004,Hydraulic Manifold Block,6061-T6 aluminum 4-port hydraulic distribution block,DWG-1004-M,A,ACT,EA,MFG,21,45,142,8,108
+MFG-1005,Spur Gear 24T,24-tooth involute spur gear heat treated 8620 steel,DWG-1005-G,D,ACT,EA,MFG,18,210,36.2,10,110
+MFG-1006,Bearing Housing,Cast iron machined pillow block bearing housing,DWG-1006-H,B,ACT,EA,MFG,28,80,68.9,10,100
+MFG-1007,Precision Spacer,Turned 303 stainless steel shaft spacer 0.500 ID,DWG-1007-S,A,ACT,EA,MFG,5,1200,3.15,10,100
+MFG-1008,Main Chassis Frame,MIG welded structural steel tube base frame,DWG-1008-F,E,ACT,EA,MFG,30,18,415,10,100
+MFG-1009,Control Panel Enclosure,Powder coated 14-gauge NEMA 12 steel enclosure,DWG-1009-E,B,ACT,EA,MFG,15,65,110.4,10,100
+MFG-1010,Actuator Rod,Chrome plated 1045 steel linear actuator piston rod,DWG-1010-R,A,ACT,EA,MFG,12,190,48.6,10,100
+MFG-1011,Valve Body,Brass CNC turned 2-way shutoff valve body,DWG-1011-V,C,ACT,EA,PUR,14,310,29.85,10,100
+MFG-1012,Cooling Fin Extrusion,Anodized 6063 aluminum heat sink profile 12 inch,DWG-1012-C,A,ACT,EA,MFG,10,540,18.25,10,100
+MFG-1013,Flywheel Rotor,Balanced ductile iron flywheel 14 inch diameter,DWG-1013-W,B,ACT,EA,MFG,25,35,175,10,100
+MFG-1014,Pivot Pin,Hardened and ground O1 tool steel clevis pin,DWG-1014-P,A,ACT,EA,MFG,8,890,6.4,10,100
+MFG-1015,Cover Plate,Stamped 16-gauge 304 stainless steel access cover,DWG-1015-C,B,ACT,EA,MFG,6,620,9.1,10,100
+MFG-1016,Idler Pulley,Machined Delrin timing belt idler pulley with bore,DWG-1016-I,A,ACT,EA,MFG,9,410,14.5,10,100
+MFG-1017,Exhaust Flange,Plasma cut 3/8 inch A36 steel 3-bolt exhaust flange,DWG-1017-F,C,ACT,EA,MFG,7,750,8.75,10,100
+MFG-1018,Gearbox Housing,CNC milled A356 aluminum two-piece gearbox case,DWG-1018-G,D,ACT,SET,MFG,35,28,265,10,100
+MFG-1019,Bushing Bronze,SAE 660 bearing bronze flanged sleeve bushing,DWG-1019-B,A,ACT,EA,MFG,10,950,7.8,10,100
+MFG-1020,Tensioner Arm,Cast aluminum belt tensioner arm assembly,DWG-1020-T,B,ACT,EA,MFG,16,140,42.3,10,100
+MFG-1021,Sensor Bracket,Bent 18-gauge galvanized steel proximity sensor mount,DWG-1021-S,A,ACT,EA,MFG,5,1100,2.95,10,100
+MFG-1022,Lead Screw,Rolled 304 stainless steel Acme lead screw 24 inch,DWG-1022-L,B,ACT,EA,MFG,14,175,54,10,100
+MFG-1023,Coupling Hub,Machined 7075 aluminum jaw coupling hub 1.00 bore,DWG-1023-H,A,ACT,EA,MFG,11,320,22.4,10,100
+MFG-1024,Guide Rail,Hardened carbon steel linear motion guide rail 36 inch,DWG-1024-R,C,ACT,EA,MFG,20,95,78.5,10,100
+MFG-1025,Piston Head,CNC turned 2024 aluminum hydraulic piston head,DWG-1025-P,B,ACT,EA,MFG,14,230,39.15,10,100
+MFG-1026,Impeller Wheel,Investment cast 316 stainless steel pump impeller,DWG-1026-W,A,REV,EA,PUR,28,15,118,10,100
+MFG-1027,Safety Guard,Formed polycarbonate transparent machine guard shield,DWG-1027-G,B,OBS,EA,MFG,9,180,31.6,10,100
+MFG-1028,Tie Rod,Threaded 4140 chromoly steel cylinder tie rod,DWG-1028-T,A,ACT,EA,MFG,10,480,15.9,10,100
+MFG-1029,Cam Follower Plate,Laser cut AR400 wear-resistant steel cam plate,DWG-1029-C,C,ACT,EA,MFG,12,260,27.45,10,100
+MFG-1030,Nozzle Tip,Precision micro-drilled 303 stainless spray nozzle,DWG-1030-N,D,ACT,EA,MFG,15,670,11.2,10,100
+MFG-1031,Retaining Ring Custom,Wire-EDM machined spring steel heavy retaining ring,DWG-1031-R,A,ACT,EA,MFG,14,520,8.35,10,100
+MFG-1032,Adapter Plate,Surface ground A36 steel motor adapter plate,DWG-1032-A,B,ACT,EA,MFG,10,155,46.8,10,100
+MFG-1033,Swivel Joint,Machined brass 90-degree rotary fluid swivel body,DWG-1033-J,B,ACT,EA,MFG,18,110,63.25,10,100
+MFG-1034,Heat Shield,Embossed 22-gauge aluminized steel thermal shield,DWG-1034-H,A,ACT,EA,MFG,8,390,16.7,10,100
+MFG-1035,Counterweight,Cast gray iron 15 lb balance counterweight,DWG-1035-W,A,ACT,EA,MFG,21,12,34,10,100
+MFG-1036,Clamping Collar,Split 12L14 steel black oxide shaft collar,DWG-1036-C,B,ACT,EA,MFG,7,840,5.6,10,100
+MFG-1037,Manifold Subplate,CNC drilled 6061 aluminum pneumatic valve subplate,DWG-1037-S,C,ACT,EA,MFG,14,130,58.9,10,100
+MFG-1038,Worm Gear,Hobbed phosphor bronze 40-tooth worm wheel,DWG-1038-G,B,ACT,EA,MFG,22,75,89.5,10,100
+MFG-1039,Hopper Chute,TIG welded 16-gauge 304 stainless feed hopper,DWG-1039-H,A,ACT,EA,MFG,18,40,154,10,100
+MFG-1040,Plunger Pin,Case hardened 1018 steel spring plunger body,DWG-1040-P,A,ACT,EA,MFG,9,710,4.85,10,100
+MFG-1041,End Cap Left,Die cast zinc left-hand conveyor end cap,DWG-1041-L,B,ACT,EA,MFG,14,490,9.45,10,100
+MFG-1042,End Cap Right,Die cast zinc right-hand conveyor end cap,DWG-1042-R,B,ACT,EA,MFG,14,485,9.45,10,100
+MFG-1043,Spindle Sleeve,Precision honed 52100 bearing steel spindle sleeve,DWG-1043-S,C,ACT,EA,MFG,24,60,112.3,10,100
+MFG-1044,Locking Lever,Forged carbon steel adjustable clamping lever,DWG-1044-L,A,ACT,EA,MFG,15,340,17.8,10,100
+MFG-1045,Filter Housing,Spun 304 stainless steel inline filter canister,DWG-1045-F,B,ACT,EA,PUR,20,90,74.1,11,111
+MFG-1046,Gasket Custom,Die-cut Viton fluorocarbon flange gasket 4 inch,DWG-1046-G,A,ACT,EA,MFG,5,1500,3.75,12,112
+MFG-1047,Armature Core,Laminated silicon steel stator armature core,DWG-1047-C,D,ACT,EA,MFG,28,22,96.4,13,113
+MFG-1048,Roller Drum,Turned seamless DOM steel conveyor roller 18 inch,DWG-1048-D,B,ACT,EA,MFG,12,215,38.9,14,114
+MFG-1049,Index Plate,CNC indexed 4140 steel 12-position rotary plate,DWG-1049-I,A,ACT,EA,MFG,19,50,129,15,115
+MFG-1050,Base Foot Pad,Molded neoprene bonded to steel leveling foot pad,DWG-1050-P,A,ACT,EA,PUR,8,980,6.15,16,116
