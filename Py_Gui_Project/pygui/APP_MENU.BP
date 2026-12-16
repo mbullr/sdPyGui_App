@@ -1,5 +1,5 @@
-* MENU.BP
-* Mene App
+* APP_MENU.BP
+* Menu App
 * Sample app for PyGui testing on sd
 * This is as much a sample as a debug tool (to test out PYGUI) so do not expect a full blown app here!
 *  There are a load of crt statements that do not need to be here!
@@ -40,11 +40,11 @@
 **************************************************************************
 $include KEYS.H
 $include SDPYFUNC.H
-$CATALOG MENU.BP LOCAL
+$CATALOG APP_MENU.BP LOCAL
 
 
 * rem to point these to where you save the python scripts
-SETUP.FILE = @PATH:"/PYGUI/py/MENU.py"
+SETUP.FILE = @PATH:"/pygui/py/MENU.py"
 
 * all important python initialization
 STATUS.VALUE = PY_INITIALIZE()
@@ -54,7 +54,7 @@ if STATUS.VALUE # 0 then
 end
 *
 crt "loading common functions module sdgui_functions.py"
-FUNC.FILE = @PATH:"/PYGUI/py/sdgui_functions.py"
+FUNC.FILE = @PATH:"/pygui/py/sdgui_functions.py"
 STATUS.VALUE = PY_RUNFILE(FUNC.FILE)
 if STATUS.VALUE # 0 then
     crt "PYGui functions load failed: ":STATUS.VALUE
