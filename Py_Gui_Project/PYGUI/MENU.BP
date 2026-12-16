@@ -40,7 +40,7 @@
 **************************************************************************
 $include KEYS.H
 $include SDPYFUNC.H
-$CATALOGUE MENU.BP LOCAL
+$CATALOG MENU.BP LOCAL
 
 
 * rem to point these to where you save the python scripts

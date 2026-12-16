@@ -40,7 +40,7 @@
 **************************************************************************
 $include KEYS.H
 $include SDPYFUNC.H
-$CATALOGUE CM.BP LOCAL
+$CATALOG CM.BP LOCAL
 
 lf = char(10)   ;* line feed character
 DEFFUN values_load(val_window,val_obj_key,val_list_name,dyn_list) LOCAL
@@ -194,7 +194,7 @@ equate GLOBAL_DICT_SZ to 50
 dim global_dict_array(GLOBAL_DICT_SZ)
 DIM CM_DICT(CM_SIZE)
 DIM CS_DICT(CS_SIZE)
-#define MAX_TABLES    5
+equate  MAX_TABLES  to  5
 DIM TABLES(MAX_TABLES)             ;* at some point we need to figure how to automate dim size
 
 * grab dictionary records for CUSTOMERS
@@ -472,7 +472,7 @@ if rtn_stat = 0 then
         if TABLES(table_nbr) = '' then    ;* we have not pulled data for this table, do it
           tdata = data
           * convert value markers to allow dyn array use
-          convert @svm to @fm in tdata
+          convert @sm to @fm in tdata
           convert @tm  to @vm in tdata
           TABLES(table_nbr) = tdata   ;* and save for use for balance of table deconstuction
         end
@@ -597,7 +597,7 @@ local subroutine display_file_data(window_data)
     val = window_data<2,i>
     if count(val,@TM)  then  ;* looks like table data
       crt
-      rowct =  dcount(val,@svm) ;* row data separated by svm
+      rowct =  dcount(val,@sm) ;* row data separated by svm
       for r = 1 to rowct
         row = window_data<2,i,r>
         cname = field(row,@TM,1)
