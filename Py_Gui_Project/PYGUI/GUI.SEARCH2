@@ -89,6 +89,7 @@ $CATALOG GUI.SEARCH2 LOCAL
 **
 *
 EMSG = ""
+LST.LNS = ""
 LST.IDX = ""
 LIST.CT = 0
 *

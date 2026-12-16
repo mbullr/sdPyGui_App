@@ -27,6 +27,10 @@
 # For more information, please refer to <https://unlicense.org>
 #*************************************************************************
 # function to reset window 
+import os, sys
+cwd = os.getcwd()
+sys.path.append(cwd + '/pygui')
+
 import FreeSimpleGUI as sg
 
 # sd field markers

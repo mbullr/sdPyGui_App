@@ -1,0 +1,174 @@
+subroutine CM_GET (CM_REC,CM_ID,CM_FILE,CS_REC,CS_ID,CS_FILE,WINDOW_NAME, mat CM_DICT, mat CS_DICT)
+* access customer rec, default shipto rec based on passed custoner id
+**************************************************************************
+* This is free and unencumbered software released into the public domain.
+*
+* Anyone is free to copy, modify, publish, use, compile, sell, or
+* distribute this software, either in source code form or as a compiled
+* binary, for any purpose, commercial or non-commercial, and by any
+* means.
+*
+* In jurisdictions that recognize copyright laws, the author or authors
+* of this software dedicate any and all copyright interest in the
+* software to the public domain. We make this dedication for the benefit
+* of the public at large and to the detriment of our heirs and
+* successors. We intend this dedication to be an overt act of
+* relinquishment in perpetuity of all present and future rights to this
+* software under copyright law.
+*
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+* IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+* OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+* ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+* OTHER DEALINGS IN THE SOFTWARE.
+*
+* For more information, please refer to <https://unlicense.org>
+**************************************************************************
+$include KEYS.H
+$include SDPYFUNC.H
+$include PYGUI_INCLUDES CUSTOMERS.H
+$include PYGUI_INCLUDES SHIP_TO.H
+$CATALOG CM_GET LOCAL
+DEFFUN values_load(val_window,val_obj_key,val_list_name,dyn_list)
+
+CM.REC = ''
+CS_REC = ''
+equate MAX_TABLES to  5
+DIM TABLES(MAX_TABLES)             ;* at some point we need to figure how to automate dim size
+MAT TABLES = ''  ;* used for building customer table data
+DIM CS_DICT(1)
+DIM CM_DICT(1)
+
+if CM_ID = '' then
+  MSG = 'Status: No Customer Id Found'
+  result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG)
+end else
+  * if we had a previous lock on a CUSTOMERS record, release it
+  release CM_FILE
+  
+  * clear data from the GUI
+  rtn_str = PY_CALLFUNCTIONS("reset_form",WINDOW_NAME)
+  
+  readu CM_REC from CM_FILE, CM_ID locked
+      locked_by = status()
+      MSG = 'Status: ': CS_ID : 'Locked By User:' :locked_by :' Try later'
+      result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG)
+              
+  end then
+      CS_ID = CM_REC<CM_DFLT_SHIP_ID>
+      read CS_REC from CS_FILE, CS_ID else
+          MSG = 'Status: ': CS_ID : ' Not Found in SHIP_TO!'
+          result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG)
+      end
+      * populate window with customer data 
+      key_list = ''
+      value_list = ''
+      for i = 1 to CM_SIZE
+        table_nbr = CM_KEY_NAME<i,2> + 0 
+        * is this a data item that belongs in a table?
+        if table_nbr > 0 then
+        * yes (rem this means the field is multi value)
+        if table_nbr > MAX_TABLES then
+          CRT 'Resize Tables Array!'
+          return 
+        end
+        
+          tbl_name = upcase(CM_KEY_NAME<i,1>)
+          fld_loc = CM_KEY_NAME<i,3> + 0       ;* defines col position in table
+          
+        *CM_KEY_NAME<CM_CONTACT> =       "CM_CONTACT":@VM:1:@VM:1
+        *CM_KEY_NAME<CM_CONTACT_PHONE> = "CM_CONTACT":@VM:1:@VM:2
+        *CM_KEY_NAME<CM_CONTACT_EMAIL> = "CM_CONTACT":@VM:1:@VM:3
+        
+          data = CM_REC<i>
+          
+          vm_count = dcount(data,@VM)
+          
+          for vmi = 1 to vm_count
+            if CM_DICT(i)<3> # '' then    ;* there is a conversion code
+              tdata = oconv(data<1,vmi>,CM_DICT(i)<3>)
+            end else
+              tdata = data<1,vmi>
+            end
+            TABLES(table_nbr)<1,vmi,fld_loc> = tdata
+          next vmi
+        
+        end else                    
+          data = CM_REC<i>
+          if CM_DICT(i)<3> # '' then    ;* there is a conversion code
+            data = oconv(data,CM_DICT(i)<3>)
+          end
+          value_list<1,-1> = data
+          key_list<1,-1>   = CM_KEY_NAME<i>
+        end
+      next i
+      * 
+      * and now the default ship to
+      for i = 1 to CS_SIZE
+        * note: 
+        * there are not tables in ship_to record so why is this here??
+        if upcase(CS_DICT(i)<6>) = "M" then
+          * multi value field and most likely added to table, skip for now
+          null    
+        end else
+          data = CS_REC<i>
+          if CS_DICT(i)<3> # '' then    ;* there is a conversion code
+            data = oconv(data,CS_DICT(i)<3>)
+          end
+          value_list<1,-1> = data
+          key_list<1,-1>   = CS_KEY_NAME<i>
+        end
+      next i
+      *
+      * load the ship_to list
+      *
+      SHIPTO_LIST = ''  
+      SHIPTO_LIST_IDX  = ''
+      SHIPTO_LIST_CT = 0
+      *
+      * get the dropdown list for ship_to records for this customer                
+       CALL GUI.SEARCH2 ("SHIP_TO","CS_CM_ID",'!':CM_ID,"CS_NAME","CS_ADDR,CS_CITY,CS_STATE",1000,1,SHIPTO_LIST,SHIPTO_LIST_IDX,SHIPTO_LIST_CT,"TRIM",EMSG)
+      * load values into drop down list with key 'CM_LIST'
+      *CRT 'shipto_list: ' : SHIPTO_LIST
+      rtn_stat = values_load(WINDOW_NAME,'CS_LIST','MY_CS_LIST',SHIPTO_LIST)
+      if rtn_stat = 0 then
+        * load the customer data (including ship to) except for tables
+        rtn_stat = PY_GUIWINUPDATES(WINDOW_NAME,key_list,value_list)
+        
+        if rtn_stat = 0 then
+        * attempt to load the table data, rem tables are lists of lists, must clear existing list or we end up appending
+          rtn_stat = PY_LISTCLR("CUST_CONTACTS")
+          * load the list that will load the customer contacts table (note we are cheating here, this is not generic)
+          rtn_stat1 = PY_GUITABLESET("CUST_CONTACTS",TABLES(1))
+          * finally load the actual table data (key: CM_CONTACT, values is list CUST_CONTACTS)
+          rtn_stat2 = PY_GUIWINUPDVALUES(WINDOW_NAME,"CM_CONTACT","CUST_CONTACTS")
+          if rtn_stat + rtn_stat1 + rtn_stat2 <> 0 then
+            MSG = 'Status: ': CM_ID :' Table Load Failed: ':rtn_stat:' ':rtn_stat1:' ':rtn_stat2
+            result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG)
+          end else
+              * take a snapshot of the current values on the screen
+              * we use this to test for data change and save ("file") required
+              rtn_stat = PY_CALLFUNCTION("snapshot","ValuesOnGet",WINDOW_NAME)
+              *rtn_stat = PY_POPUP("create_popup", "PUP_window", "PUP_title", "Get CM Title", "PUP_message", "CM Loaded","PUP_style",PY_PUP_OK)
+          end
+          
+        end else
+          * customer data load failed
+          MSG = 'Status: ': CM_ID :' Load Failed: ':rtn_stat
+          result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG)
+        end
+      end else
+        crt "SHIP_TO List Load failed: ":STATUS()
+        MSG = 'Status: SHIP_TO List Load failed: ':rtn_stat
+        result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG) 
+      end
+      *
+  end else
+          MSG = 'Status: ': CM_ID :' Not Found in CUSTOMERS!'
+          result = PY_GUIWINUPDATE(WINDOW_NAME,"-STATUS-",MSG)
+  end
+end
+return
+end

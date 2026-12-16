@@ -43,7 +43,7 @@ equate PD_LEADTIME      to    8
 equate PD_QTY_ON_HAND   to    9
 equate PD_STD_COST      to    10
 equate PD_MIN           to    11
-equate PD_MAX           to    12
+equate PD_EOQ           to    12
 
 *
 * DOES OUR TEST FILE EXIST?
@@ -133,11 +133,11 @@ CSV_PATH = @PATH:"/PYGUI/csv"
     dicts<-1> = 'PD_STATUS,D,5,,STATUS,15T,S'
     dicts<-1> = 'PD_U_OF_M,D,6,,UNIT OF MEASURE,10T,S'
     dicts<-1> = 'PD_TYPE,D,7,,TYPE,10T,S'
-    dicts<-1> = 'PD_LEADTIME,D,8,,LEADTIME DAYS,5T,S'
-    dicts<-1> = 'PD_QTY_ON_HAND,D,9,,QTY ON HAND,5T,S'
+    dicts<-1> = 'PD_LEADTIME,D,8,,LEADTIME DAYS,5R,S'
+    dicts<-1> = 'PD_QTY_ON_HAND,D,9,,QTY ON HAND,10R,S'
     dicts<-1> = 'PD_STD_COST,D,10,MD4,STD COST,10R2,S'
-    dicts<-1> = 'PD_MIN,D,11,,MIN ON HAND,25T,S'
-    dicts<-1> = 'PD_MAX,D,12,,MAX ON HAND,25T,S'
+    dicts<-1> = 'PD_MIN,D,11,,MIN ON HAND,10R,S'
+    dicts<-1> = 'PD_MAX,D,12,,ECON ORD QTY,10R,S'
     
     dicts<-1> = '@ID,D,0,,ID,10L,S'
     dicts<-1> = 'PD_ID,D,0,,PROD ID,10L,S'

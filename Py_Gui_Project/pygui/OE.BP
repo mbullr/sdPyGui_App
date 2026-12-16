@@ -1,0 +1,160 @@
+* OE.BP
+* Order Entry App
+* Sample app for PyGui testing on sd
+* This is as much a sample as a debug tool (to test out PYGUI) so do not expect a full blown app here!
+*  There are a load of crt statements that do not need to be here!
+* NOTE !!!!! This is a demo program, very little if any data validation is taking place!!!!
+*
+* Because we are running embedded within the sd app and it is possible the sd process could be alive for long periods of
+*  time, we should clean up (set to None) any objects created either within the _setup.py or _step.py script.
+* Also at some point the sd Python function PY_PYGUISTEP()  (sd_py_gui_step in sdext_py.c) should be passed the name of
+*   the function defined in the _step.py script (in this example gui_step).  Currently it is hardcoded. 
+*
+* Suggested reading: SD GUI Python Cooperative Schedule.txt in the Documentation folder
+* NOTE !!!!! This is a demo program, very little if any data validation is taking place!!!!
+**************************************************************************
+* This is free and unencumbered software released into the public domain.
+*
+* Anyone is free to copy, modify, publish, use, compile, sell, or
+* distribute this software, either in source code form or as a compiled
+* binary, for any purpose, commercial or non-commercial, and by any
+* means.
+*
+* In jurisdictions that recognize copyright laws, the author or authors
+* of this software dedicate any and all copyright interest in the
+* software to the public domain. We make this dedication for the benefit
+* of the public at large and to the detriment of our heirs and
+* successors. We intend this dedication to be an overt act of
+* relinquishment in perpetuity of all present and future rights to this
+* software under copyright law.
+*
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+* IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+* OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+* ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+* OTHER DEALINGS IN THE SOFTWARE.
+*
+* For more information, please refer to <https://unlicense.org>
+**************************************************************************
+$include KEYS.H
+$include SDPYFUNC.H
+$CATALOG OE.BP LOCAL
+
+* These should be generated using the sd GENERATE command. For now we are doing this manually
+* Also may want to modify GENERATE for create the xx_DICT and xx_KEY dyn arrays
+
+equate OE_CM_ID         to    1
+equate OE_DATE          to    2
+equate OE_PO            to    3
+equate OE_SHIP_TO       to    4
+equate OE_PD_ID         to    5
+equate OE_QTY           to    6
+equate OE_PRICE         to    7
+equate OE_DUEDATE       to    8
+equate OE_SHIPDT        to    9
+equate OE_SHIPQTY       to    10
+equate OE_SIZE  to    10
+
+*
+* It is very important that the KEY and DICT arrays are sized the same (one entry for each record's data field)
+* And that the ordering matches the field position within the data record.
+* Again, this is something the GENERATE command could do for us!
+*
+* OE record
+*           Field             Key            table#  Col#
+*           =======         ========         ======  ====
+OE_KEY_NAME = ''
+OE_KEY_NAME<OE_CM_ID>   = "OE_CM_ID"
+OE_KEY_NAME<OE_DATE>     = "OE_DATE"
+OE_KEY_NAME<OE_PO>       = "OE_PO"
+OE_KEY_NAME<OE_SHIP_TO>  = "OE_SHIP_TO"
+OE_KEY_NAME<OE_PD_ID>    = "OE_PD_ID"
+OE_KEY_NAME<OE_QTY>      = "OE_ORD_LN" :@VM:   1  :@VM: 1
+OE_KEY_NAME<OE_PRICE>    = "OE_ORD_LN" :@VM:   1  :@VM: 2
+OE_KEY_NAME<OE_DUEDATE>  = "OE_ORD_LN" :@VM:   1  :@VM: 3 
+OE_KEY_NAME<OE_SHIPDT>   = "OE_SHP_LN" :@VM:   2  :@VM: 1
+OE_KEY_NAME<OE_SHIPQTY>  = "OE_SHP_LN" :@VM:   2  :@VM: 2
+
+* rem to point these to where you save the python scripts
+SETUP.FILE = @PATH:"/PYGUI/py/OE.py"
+
+* all important python initialization
+STATUS.VALUE = PY_INITIALIZE()
+if STATUS.VALUE # 0 then
+    crt "Python initialization failed: ":STATUS.VALUE
+    stop
+end
+*
+crt "loading common functions module sdgui_functions.py"
+FUNC.FILE = @PATH:"/PYGUI/py/sdgui_functions.py"
+STATUS.VALUE = PY_RUNFILE(FUNC.FILE)
+if STATUS.VALUE # 0 then
+    crt "PYGui functions load failed: ":STATUS.VALUE
+    goto SHUTDOWN
+end
+*
+crt "Setup Gui Window"
+STATUS.VALUE = PY_RUNFILE(SETUP.FILE)
+if STATUS.VALUE # 0 then
+    crt "PYGui setup failed: ":STATUS.VALUE
+    goto SHUTDOWN
+end
+
+
+CRT "Run the gui loop"
+DONE = 0
+*
+* The all important scheduler loop, rem sd "controls" execution of the python gui script
+*  The VM owns the main execution loop
+*  The SD runtime polls I/O through PY_PYPOLL()
+
+
+loop while DONE = 0
+
+
+*
+*   give the gui some execution time (we execute one pass of function gui_step defined in our python setup script)
+*
+  STATUS.VALUE = PY_PYGUISTEP()
+  if STATUS() # 0 then
+    crt "PyGUI step failed: ":STATUS()
+    DONE = 1
+  END ELSE
+*
+*  now poll to see if the gui scheduled an event to process
+*
+    EVENT = PY_PYPOLL()
+    if STATUS() = 0 then
+      EVENT.NAME = FIELD(EVENT,@FM, 1)
+      
+      EVENT.DATA = FIELD(EVENT,@FM, 2)
+      crt "GUI EVENT"
+      crt "  NAME: ":EVENT.NAME
+      crt "PAYLOAD: ":EVENT.DATA
+      
+      if EVENT.NAME = "main_window" and EVENT.DATA = "closed" then
+        DONE = 1
+        exit      ;* get out of loop
+      end
+      
+      begin case 
+      case  EVENT.NAME = "xyz" 
+           crt 'process event xyz'
+
+          
+      case 1 ;* unknown event
+           crt 'Unknown Event: ': EVENT.NAME
+
+      end case
+        
+    end     ;* poll failed, try again?
+  end
+repeat
+
+SHUTDOWN:
+crt "sd OE.BP app ended: ":STATUS.VALUE
+* end of program
+stop
+end

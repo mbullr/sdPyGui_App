@@ -5,6 +5,26 @@
 *  There are a load of crt statements that do not need to be here!
 * NOTE !!!!! This is a demo program, very little if any data validation is taking place!!!!
 *
+* intent is to run program apps as phantoms, see menu.bp
+* requires VOC entry:
+* ed VOC CM
+* 1 V
+* 2 CA
+* 3 CM.BP
+*
+* ed VOC MENU (remember to complile MENU.BP)
+* 1 V
+* 2 CA
+* 3 MENU.BP
+*
+* then from command line:
+* phantom MENU
+*
+* to do (at a minimum)
+* Ability to add ship_to for customer
+* Reload customer drop down after adding new customer
+*
+*
 * Because we are running embedded within the sd app and it is possible the sd process could be alive for long periods of
 *  time, we should clean up (set to None) any objects created either within the _setup.py or _step.py script.
 * Also at some point the sd Python function PY_PYGUISTEP()  (sd_py_gui_step in sdext_py.c) should be passed the name of
@@ -40,131 +60,15 @@
 **************************************************************************
 $include KEYS.H
 $include SDPYFUNC.H
+$include PYGUI_INCLUDES CUSTOMERS.H
+$include PYGUI_INCLUDES SHIP_TO.H
 $CATALOG CM.BP LOCAL
 
 lf = char(10)   ;* line feed character
-DEFFUN values_load(val_window,val_obj_key,val_list_name,dyn_list) LOCAL
-
-* These should be generated using the sd GENERATE command. For now we are doing this manually
-* Also may want to modify GENERATE for create the xx_DICT and xx_KEY dyn arrays
-
-equate CM_NAME to 1
-equate CM_ADDR          to    2
-equate CM_ADDR2         to    3
-equate CM_CITY          to    4
-equate CM_STATE         to    5
-equate CM_ZIP           to    6
-equate CM_COUNTRY       to    7
-equate CM_STATUS        to    8
-equate CM_AR_LIMIT      to    9
-equate CM_TERMS         to    10
-equate CM_PHONE         to    11
-equate CM_FAX           to    12
-equate CM_WEB           to    13
-equate CM_CONTACT       to    14
-equate CM_CONTACT_PHONE to    15
-equate CM_CONTACT_EMAIL to    16
-equate CM_DFLT_SHIP_ID  to    17
-equate CM_REP           to    18
-equate CM_SIZE  to    18
-
-equate CS_NAME to 1
-equate CS_ADDR          to    2
-equate CS_ADDR2         to    3
-equate CS_CITY          to    4
-equate CS_STATE         to    5
-equate CS_ZIP           to    6
-equate CS_COUNTRY       to    7
-equate CS_STATUS        to    8
-equate CS_PHONE         to    9
-equate CS_FAX           to    10
-equate CS_SIZE to    10
-
-*
-* It is very important that the KEY and DICT arrays are sized the same (one entry for each record's data field)
-* And that the ordering matches the field position within the data record.
-* Again, this is something the GENERATE command could do for us!
-*
-* CUSTOMER record
-* 
-CM_KEY_NAME = ''
-CM_KEY_NAME<CM_NAME> = "CM_NAME"
-CM_KEY_NAME<CM_ADDR> = "CM_ADDR"
-CM_KEY_NAME<CM_ADDR2> = "CM_ADDR2"
-CM_KEY_NAME<CM_CITY> = "CM_CITY"
-CM_KEY_NAME<CM_STATE> = "CM_STATE"
-CM_KEY_NAME<CM_ZIP> = "CM_ZIP"
-CM_KEY_NAME<CM_COUNTRY> = "CM_COUNTRY"
-CM_KEY_NAME<CM_STATUS> = "CM_STATUS"
-CM_KEY_NAME<CM_AR_LIMIT> = "CM_AR_LIMIT"
-CM_KEY_NAME<CM_TERMS> = "CM_TERMS"
-CM_KEY_NAME<CM_PHONE> = "CM_PHONE"
-CM_KEY_NAME<CM_FAX> = "CM_FAX"
-CM_KEY_NAME<CM_WEB> = "CM_WEB"
-*
-* the following tells the code that these data items will be loaded into a table
-* number at vm pos 3 tells us the col position within a row
-*
-* rem we treat all mv flds as tables, a mv field not associated with other fields would just be a table with 1 column of data
-*
-*                                 key         table#  Col#
-CM_KEY_NAME<CM_CONTACT> =       "CM_CONTACT":@VM:1:@VM:1
-CM_KEY_NAME<CM_CONTACT_PHONE> = "CM_CONTACT":@VM:1:@VM:2
-CM_KEY_NAME<CM_CONTACT_EMAIL> = "CM_CONTACT":@VM:1:@VM:3
-CM_KEY_NAME<CM_DFLT_SHIP_ID> = "CM_DFLT_SHIP_ID"
-CM_KEY_NAME<CM_REP>          = "CM_REP" 
-
-CM_DICT_NAME = ''
-CM_DICT_NAME<CM_NAME> = "CM_NAME"
-CM_DICT_NAME<CM_ADDR> = "CM_ADDR"
-CM_DICT_NAME<CM_ADDR2> = "CM_ADDR2"
-CM_DICT_NAME<CM_CITY> = "CM_CITY"
-CM_DICT_NAME<CM_STATE> = "CM_STATE"
-CM_DICT_NAME<CM_ZIP> = "CM_ZIP"
-CM_DICT_NAME<CM_COUNTRY> = "CM_COUNTRY"
-CM_DICT_NAME<CM_STATUS> = "CM_STATUS"
-CM_DICT_NAME<CM_AR_LIMIT> = "CM_AR_LIMIT"
-CM_DICT_NAME<CM_TERMS> = "CM_TERMS"
-CM_DICT_NAME<CM_PHONE> = "CM_PHONE"
-CM_DICT_NAME<CM_FAX> = "CM_FAX"
-CM_DICT_NAME<CM_WEB> = "CM_WEB"
-CM_DICT_NAME<CM_CONTACT> = "CM_CONTACT"
-CM_DICT_NAME<CM_CONTACT_PHONE> = "CM_CONTACT_PHONE"
-CM_DICT_NAME<CM_CONTACT_EMAIL> = "CM_CONTACT_EMAIL"
-CM_DICT_NAME<CM_DFLT_SHIP_ID> = "CM_DFLT_SHIP_ID" 
-CM_DICT_NAME<CM_REP>          = "CM_REP"
-
-* SHIP_TO records
-*
-CS_KEY_NAME = ''
-CS_KEY_NAME<CS_NAME> = "CS_NAME"
-CS_KEY_NAME<CS_ADDR> = "CS_ADDR"
-CS_KEY_NAME<CS_ADDR2> = "CS_ADDR2"
-CS_KEY_NAME<CS_CITY> = "CS_CITY"
-CS_KEY_NAME<CS_STATE> = "CS_STATE"
-CS_KEY_NAME<CS_ZIP> = "CS_ZIP"
-CS_KEY_NAME<CS_COUNTRY> = "CS_COUNTRY"
-CS_KEY_NAME<CS_STATUS> = "CS_STATUS"
-CS_KEY_NAME<CS_PHONE> = "CS_PHONE"
-CS_KEY_NAME<CS_FAX> = "CS_FAX"
-
-
-CS_DICT_NAME = ''
-CS_DICT_NAME<CS_NAME> = "CS_NAME"
-CS_DICT_NAME<CS_ADDR> = "CS_ADDR"
-CS_DICT_NAME<CS_ADDR2> = "CS_ADDR2"
-CS_DICT_NAME<CS_CITY> = "CS_CITY"
-CS_DICT_NAME<CS_STATE> = "CS_STATE"
-CS_DICT_NAME<CS_ZIP> = "CS_ZIP"
-CS_DICT_NAME<CS_COUNTRY> = "CS_COUNTRY"
-CS_DICT_NAME<CS_STATUS> = "CS_STATUS"
-CS_DICT_NAME<CS_PHONE> = "CS_PHONE"
-CS_DICT_NAME<CS_FAX> = "CS_FAX"
-
-
+DEFFUN values_load(val_window,val_obj_key,val_list_name,dyn_list)
 
 * rem to point these to where you save the python scripts
-SETUP.FILE = @PATH:"/PYGUI/py/CM.py"
+SETUP.FILE = @PATH:"/pygui/py/CM.py"
 openseq SETUP.FILE to SETUP.F else 
   crt 'Cannot open setup file: ':SETUP.FILE
   stop
@@ -190,33 +94,18 @@ CM.REC = ''
 CS_REC = ''
 
 * get the dictionaries
-equate GLOBAL_DICT_SZ to 50
-dim global_dict_array(GLOBAL_DICT_SZ)
 DIM CM_DICT(CM_SIZE)
 DIM CS_DICT(CS_SIZE)
-equate  MAX_TABLES  to  5
+EQUATE MAX_TABLES to  5
 DIM TABLES(MAX_TABLES)             ;* at some point we need to figure how to automate dim size
 
 * grab dictionary records for CUSTOMERS
-GOSUB pop_dict("CUSTOMERS",CM_DICT_NAME)
-* rem cannot pass matrix in local sub
-for i = 1 to CM_SIZE
-  if i <= GLOBAL_DICT_SZ then
-    CM_DICT(i) = global_dict_array(i)
-  end else
-    CRT 'Resize global_dict_array !!!'
-  end
-next i
+call pop_dictionary("CUSTOMERS",CM_DICT_NAME, mat CM_DICT)
+
 
 * grab dictionary records for SHIP_TO
-GOSUB pop_dict("SHIP_TO",CS_DICT_NAME)
-for i = 1 to CS_SIZE
-  if i <= GLOBAL_DICT_SZ then
-    CS_DICT(i) = global_dict_array(i)
-  end else
-    CRT 'Resize global_dict_array !!!'
-  end
-next i
+call pop_dictionary("SHIP_TO",CS_DICT_NAME, mat CS_DICT)
+
 
 * all important python initialization
 STATUS.VALUE = PY_INITIALIZE()
@@ -226,7 +115,7 @@ if STATUS.VALUE # 0 then
 end
 *
 crt "loading common functions module sdgui_functions.py"
-FUNC.FILE = @PATH:"/PYGUI/py/sdgui_functions.py"
+FUNC.FILE = @PATH:"/pygui/py/sdgui_functions.py"
 STATUS.VALUE = PY_RUNFILE(FUNC.FILE)
 if STATUS.VALUE # 0 then
     crt "PYGui functions load failed: ":STATUS.VALUE
@@ -304,8 +193,19 @@ loop while DONE = 0
       
       begin case            
       case  EVENT.NAME = "Get" 
-        gosub Get.CM(CM_REC,CM_ID,CS_REC,CS_ID)
-
+      
+*        gosub Get.CM(CM_REC,CM_ID,CS_REC,CS_ID)
+* Get the currently selected customer id from the GUI
+* note cannot use this CM_ID = PY_DICTVALGETS("values","CM_LIST")
+* when processing PUP_pending_event, must read from main_window
+*
+* rem read_cm_key - function defined in cm.py
+*     screen_data - known python string object in cm.py
+        rtn_stat = PY_CALLFUNCTION("read_cm_key","screen_data","main_window")
+        CM_ID = PY_STRGET("screen_data")
+        CM_ID = trim(field(CM_ID,":",1))
+        call CM_GET (CM_REC,CM_ID,CM_FILE,CS_REC,CS_ID,CS_FILE,"main_window", mat CM_DICT, mat CS_DICT)
+      
       case EVENT.NAME = "File" 
         gosub File.CM(CM_REC,CM_ID,CS_REC,CS_ID)
           
@@ -326,45 +226,7 @@ crt "sd CM.BP app ended: ":STATUS.VALUE
 * end of program
 STOP
 
-********************************************************************************************************
-* pop_dict
-* populated dictionary records for passed file
-* pop_fn - file to reference
-* pop_dict_name - dyn array of dictionary names
-* note: because we cannot dynamically resize arrays passed in a local sub we use global variables arrays
-*  global_dict_array
-local subroutine pop_dict(pop_fn, pop_dict_name)
 
-    open "DICT", pop_fn to dict_f then
-        dict_ct = dcount(pop_dict_name,@FM)
-        for pi = 1 to dict_ct
-            read global_dict_array(pi) from dict_f, pop_dict_name<pi> else
-                global_dict_array(pi) = '-NOF-'
-            end
-        next pi
-    end
-    return
-end
-
-*******************************************************************************************************
-* values_load
-* populate EXISTING! window objects values parameter
-* val_window - window name
-* val_obj_key - window object key
-* val_list_name - EXISTING python list name
-* val_dyn_list  - vm list of items to load into val_list_name, then update val_window object val_obj_key
-*
-local function values_load(val_window,val_obj_key,val_list_name,val_dyn_list)
-  rtn_stat = 0
-  rtn_stat = PY_LISTCLR(val_list_name)     ;* clear our list, Rem this is a known list name in CM.PY
-  if rtn_stat = 0 then
-    rtn_stat = PY_LISTAPPDS(val_list_name, val_dyn_list)
-    if rtn_stat = 0 then
-      rtn_stat = PY_GUIWINUPDVALUES(val_window,val_obj_key,val_list_name)
-    end
-  end
-  return rtn_stat
-end
 ******************************************************************************************************
 * CM_LIST_LOAD
 * load customer ids into dropdown on gui form
@@ -377,6 +239,7 @@ CALL GUI.SEARCH2 ("CUSTOMERS","","","CM_NAME":@FM:"":@FM:'WITH CM_STATUS = "A"',
 *
 * load values into drop down list with key 'CM_LIST'
 *
+
 rtn_stat = values_load("main_window",'CM_LIST','MY_CM_LIST',CM_LIST)
 if rtn_stat # 0 then
     crt "Customer List Load failed: ":STATUS()
@@ -614,153 +477,6 @@ local subroutine display_file_data(window_data)
 return
 end
 
-******************************************************************************************************
-* get.cm
-* get cm record and populate window with values
-local subroutine Get.CM (CM_REC,CM_ID,CS_REC,CS_ID)
-CM.REC = ''
-CS_REC = ''
-MAT TABLES = ''  ;* used for building customer table data
-
-* Get the currently selected customer id from the GUI
-* note cannot use this CM_ID = PY_DICTVALGETS("values","CM_LIST")
-* when processing PUP_pending_event, must read from main_window
-*
-rtn_stat = PY_CALLFUNCTION("read_cm_key","screen_data","main_window")
-CM_ID = PY_STRGET("screen_data")
-CM_ID = trim(field(CM_ID,":",1))
-
-if CM_ID = '' then
-  MSG = 'Status: No Customer Id Found'
-  result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG)
-end else
-  * if we had a previous lock on a CUSTOMERS record, release it
-  release CM_FILE
-  
-  * clear data from the GUI
-  rtn_str = PY_CALLFUNCTIONS("reset_form","main_window")
-  
-  readu CM_REC from CM_FILE, CM_ID locked
-      locked_by = status()
-      MSG = 'Status: ': CS_ID : 'Locked By User:' :locked_by :' Try later'
-      result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG)
-              
-  end then
-      CS_ID = CM_REC<CM_DFLT_SHIP_ID>
-      read CS_REC from CS_FILE, CS_ID else
-          MSG = 'Status: ': CS_ID : ' Not Found in SHIP_TO!'
-          result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG)
-      end
-      * populate window with customer data 
-      key_list = ''
-      value_list = ''
-      for i = 1 to CM_SIZE
-        table_nbr = CM_KEY_NAME<i,2> + 0 
-        * is this a data item that belongs in a table?
-        if table_nbr > 0 then
-        * yes (rem this means the field is multi value)
-        if table_nbr > MAX_TABLES then
-          CRT 'Resize Tables Array!'
-          return 
-        end
-        
-          tbl_name = upcase(CM_KEY_NAME<i,1>)
-          fld_loc = CM_KEY_NAME<i,3> + 0       ;* defines col position in table
-          
-        *CM_KEY_NAME<CM_CONTACT> =       "CM_CONTACT":@VM:1:@VM:1
-        *CM_KEY_NAME<CM_CONTACT_PHONE> = "CM_CONTACT":@VM:1:@VM:2
-        *CM_KEY_NAME<CM_CONTACT_EMAIL> = "CM_CONTACT":@VM:1:@VM:3
-        
-          data = CM_REC<i>
-          
-          vm_count = dcount(data,@VM)
-          
-          for vmi = 1 to vm_count
-            if CM_DICT(i)<3> # '' then    ;* there is a conversion code
-              tdata = oconv(data<1,vmi>,CM_DICT(i)<3>)
-            end else
-              tdata = data<1,vmi>
-            end
-            TABLES(table_nbr)<1,vmi,fld_loc> = tdata
-          next vmi
-        
-        end else                    
-          data = CM_REC<i>
-          if CM_DICT(i)<3> # '' then    ;* there is a conversion code
-            data = oconv(data,CM_DICT(i)<3>)
-          end
-          value_list<1,-1> = data
-          key_list<1,-1>   = CM_KEY_NAME<i>
-        end
-      next i
-      * 
-      * and now the default ship to
-      for i = 1 to CS_SIZE
-        * note: 
-        * there are not tables in ship_to record so why is this here??
-        if upcase(CS_DICT(i)<6>) = "M" then
-          * multi value field and most likely added to table, skip for now
-          null    
-        end else
-          data = CS_REC<i>
-          if CS_DICT(i)<3> # '' then    ;* there is a conversion code
-            data = oconv(data,CS_DICT(i)<3>)
-          end
-          value_list<1,-1> = data
-          key_list<1,-1>   = CS_KEY_NAME<i>
-        end
-      next i
-      *
-      * load the ship_to list
-      *
-      SHIPTO_LIST = ''  
-      SHIPTO_LIST_IDX  = ''
-      SHIPTO_LIST_CT = 0
-      *
-      * get the dropdown list for ship_to records for this customer                
-       CALL GUI.SEARCH2 ("SHIP_TO","CS_CM_ID",'!':CM_ID,"CS_NAME","CS_ADDR,CS_CITY,CS_STATE",1000,1,SHIPTO_LIST,SHIPTO_LIST_IDX,SHIPTO_LIST_CT,"TRIM",EMSG)
-      * load values into drop down list with key 'CM_LIST'
-      *CRT 'shipto_list: ' : SHIPTO_LIST
-      rtn_stat = values_load("main_window",'CS_LIST','MY_CS_LIST',SHIPTO_LIST)
-      if rtn_stat = 0 then
-        * load the customer data (including ship to) except for tables
-        rtn_stat = PY_GUIWINUPDATES("main_window",key_list,value_list)
-        
-        if rtn_stat = 0 then
-        * attempt to load the table data, rem tables are lists of lists, must clear existing list or we end up appending
-          rtn_stat = PY_LISTCLR("CUST_CONTACTS")
-          * load the list that will load the customer contacts table (note we are cheating here, this is not generic)
-          rtn_stat1 = PY_GUITABLESET("CUST_CONTACTS",TABLES(1))
-          * finally load the actual table data (key: CM_CONTACT, values is list CUST_CONTACTS)
-          rtn_stat2 = PY_GUIWINUPDVALUES("main_window","CM_CONTACT","CUST_CONTACTS")
-          if rtn_stat + rtn_stat1 + rtn_stat2 <> 0 then
-            MSG = 'Status: ': CM_ID :' Table Load Failed: ':rtn_stat:' ':rtn_stat1:' ':rtn_stat2
-            result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG)
-          end else
-              * take a snapshot of the current values on the screen
-              * we use this to test for data change and save ("file") required
-              rtn_stat = PY_CALLFUNCTION("snapshot","ValuesOnGet","main_window")
-              *rtn_stat = PY_POPUP("create_popup", "PUP_window", "PUP_title", "Get CM Title", "PUP_message", "CM Loaded","PUP_style",PY_PUP_OK)
-          end
-          
-        end else
-          * customer data load failed
-          MSG = 'Status: ': CM_ID :' Load Failed: ':rtn_stat
-          result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG)
-        end
-      end else
-        crt "SHIP_TO List Load failed: ":STATUS()
-        MSG = 'Status: SHIP_TO List Load failed: ':rtn_stat
-        result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG) 
-      end
-      *
-  end else
-          MSG = 'Status: ': CM_ID :' Not Found in CUSTOMERS!'
-          result = PY_GUIWINUPDATE("main_window","-STATUS-",MSG)
-  end
-end
-return
-end
 
 local subroutine cm.shipto.validate(CM.SHIPTO.VALID,CM.VALIDATE.MSG)
 *

@@ -1,0 +1,48 @@
+subroutine POP_DICTIONARY(pop_fn, pop_dict_name, mat pop_dict)
+* pop_dict
+* populated dictionary records for passed file
+* pop_fn - file to reference
+* pop_dict_name - dyn array of dictionary names (like CM_DICT_NAME from CUSTOMERS.H)
+* pop_dict matrix populated with dictionary items
+**************************************************************************
+* This is free and unencumbered software released into the public domain.
+*
+* Anyone is free to copy, modify, publish, use, compile, sell, or
+* distribute this software, either in source code form or as a compiled
+* binary, for any purpose, commercial or non-commercial, and by any
+* means.
+*
+* In jurisdictions that recognize copyright laws, the author or authors
+* of this software dedicate any and all copyright interest in the
+* software to the public domain. We make this dedication for the benefit
+* of the public at large and to the detriment of our heirs and
+* successors. We intend this dedication to be an overt act of
+* relinquishment in perpetuity of all present and future rights to this
+* software under copyright law.
+*
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+* IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+* OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+* ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+* OTHER DEALINGS IN THE SOFTWARE.
+*
+* For more information, please refer to <https://unlicense.org>
+**************************************************************************
+
+$CATALOG POP_DICTIONARY LOCAL
+********************************************************************************************************
+dim pop_dict(1)
+
+open "DICT", pop_fn to dict_f then
+    dict_ct = dcount(pop_dict_name,@FM)
+    for pi = 1 to dict_ct
+        read pop_dict(pi) from dict_f, pop_dict_name<pi> else
+            pop_dict(pi) = '-NOF-'
+        end
+    next pi
+end
+close dict_f
+return
+end

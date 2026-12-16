@@ -36,7 +36,7 @@
 
 
 import FreeSimpleGUI as sg
-# import json
+# 
 # rem the sd module is an extension module defined in sdext_py.c created by the sd VM using the python c api 
 #   
 import sd
@@ -92,6 +92,7 @@ PUP_message = ""
 PUP_style = ""
 PUP_pending_event =  ""
 
+sg.theme('SystemDefault')
 #
 # function to define the main app window
 

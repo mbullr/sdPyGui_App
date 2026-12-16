@@ -30,7 +30,7 @@ PROGRAM BLD_CM
 * EQUATE:
 *
 *  - creates dummy db file CUSTOMERS
-*  - CUSTOMERS populated with data found in PYGUI/csv/customer_records.csv
+*  - CUSTOMERS populated with data found in pygui/csv/customer_records.csv
 *
 equate CM_NAME to 1
 equate CM_ADDR          to    2
@@ -100,7 +100,7 @@ END
       END
     END
 * CREATE RECORDS
-CSV_PATH = @PATH:"/PYGUI/csv"
+CSV_PATH = @PATH:"/pygui/csv"
     OPENPATH CSV_PATH TO CSV_FILE THEN
         READ CM_RECS FROM CSV_FILE, "customer_records.csv" THEN
             REC_CNT = DCOUNT(CM_RECS,@FM)
