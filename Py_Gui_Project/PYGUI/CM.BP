@@ -60,8 +60,8 @@
 **************************************************************************
 $include KEYS.H
 $include SDPYFUNC.H
-$include PYGUI_INCLUDES CUSTOMERS.H
-$include PYGUI_INCLUDES SHIP_TO.H
+$include pygui_includes CUSTOMERS.H
+$include pygui_includes SHIP_TO.H
 $CATALOG CM.BP LOCAL
 
 lf = char(10)   ;* line feed character

@@ -28,8 +28,8 @@ subroutine CM_GET (CM_REC,CM_ID,CM_FILE,CS_REC,CS_ID,CS_FILE,WINDOW_NAME, mat CM
 **************************************************************************
 $include KEYS.H
 $include SDPYFUNC.H
-$include PYGUI_INCLUDES CUSTOMERS.H
-$include PYGUI_INCLUDES SHIP_TO.H
+$include pygui_includes CUSTOMERS.H
+$include pygui_includes SHIP_TO.H
 $CATALOG CM_GET LOCAL
 DEFFUN values_load(val_window,val_obj_key,val_list_name,dyn_list)
 

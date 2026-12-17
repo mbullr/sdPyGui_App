@@ -78,7 +78,7 @@ END
       END
     END
 * CREATE RECORDS
-CSV_PATH = @PATH:"/PYGUI/csv"
+CSV_PATH = @PATH:"/pygui/csv"
     OPENPATH CSV_PATH TO CSV_FILE THEN
         READ PD_RECS FROM CSV_FILE, "products.csv" THEN
             REC_CNT = DCOUNT(PD_RECS,@FM)
